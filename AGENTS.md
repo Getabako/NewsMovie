@@ -30,7 +30,7 @@
 5. 音声合成と動画化は **Short Movie**（同じアシュラ奥義）を使う。隣のフォルダ `../ShortMovie` か `~/Desktop/ShortMovie` を自動で探し、未起動なら固定ポート 4560 で起動する。Short Movie は一度起動してビルド済みであること（`.next/standalone/server.js`）。VOICEPEAK（`/Applications/voicepeak.app`）が必要
 6. YouTube 投稿は `node bin/cli.js login-youtube` で一度 Chrome からログインしておく（プロファイル `~/.ytupload-data/profile`。他の奥義と共有）
 7. 毎日の自動制作は `node bin/cli.js schedule 07:30`（macOS launchd）。解除は `schedule off`
-8. 会員認証について: フリー版は 60 秒・3 本まで＋クレジット表示。画面のメール認証欄でアシュラ会員のメールアドレスを入れるとフル版
+8. 会員認証について: アシュラ会員専用（30 日無料の期間中も会員）。会員でないときは、作る操作（番組を作る・やり直す・設定の変更・`run` / `resume` / `config key=value` / `schedule` コマンド）はすべて断られ、画面の上に「会員専用です」の案内が出る。そこに会員のメールアドレスを入れると使えるようになる。これまでに作った番組は、会員でなくなっても見る・保存する・消すことができる
 
 ## 仕組み（改造するときに読む）
 

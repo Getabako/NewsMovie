@@ -199,11 +199,13 @@ button.small { font-size: 0.88rem; padding: 0.3rem 0.8rem; }
 .license-banner { margin-top: 1rem; padding: 0.7rem 1.1rem; border-radius: 10px; font-size: 0.92rem; background: var(--gold-pale); color: #5a4716; border: 1px solid #d9c48a; }
 .license-banner.member { background: var(--green-pale); color: var(--green); border-color: #b9d6c3; }
 .activate-panel { margin-top: 0.8rem; padding: 0.9rem 1.1rem; border: 1px dashed #d9c48a; border-radius: 10px; background: #fffdf6; }
-.activate-lead { margin: 0 0 0.5rem; font-size: 0.92rem; }
+.activate-lead { margin: 0 0 0.6rem; font-size: 1.05rem; font-weight: 700; line-height: 1.8; letter-spacing: 0.04em; }
 .activate-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .activate-row input { flex: 1 1 16rem; }
 .activate-row button { font-family: inherit; font-size: 0.98rem; padding: 0.5rem 1.4rem; border-radius: 999px; border: 1px solid var(--moss); background: var(--moss); color: #fff; cursor: pointer; }
-.activate-msg { margin: 0.5rem 0 0; font-size: 0.9rem; }
+.activate-msg { margin: 0.5rem 0 0; font-size: 1rem; line-height: 1.8; }
+.activate-join { display: inline-block; margin-top: 0.7rem; font-size: 1rem; padding: 0.5rem 1.4rem; border-radius: 999px; border: 1px solid var(--moss); background: #fff; color: var(--moss-deep); text-decoration: none; }
+.activate-join:hover { background: var(--paper); }
 
 .env-row { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.4rem 0; border-bottom: 1px solid var(--line); }
 .env-row .ok { color: var(--green); font-weight: 700; }

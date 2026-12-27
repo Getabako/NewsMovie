@@ -19,7 +19,7 @@ const os = require('os');
 const path = require('path');
 const { exec, spawn, execFileSync } = require('child_process');
 
-const { resolveLicense, activateByEmail, FREE_CREDIT } = require('../lib/ashura/license.js');
+const { resolveLicense, activateByEmail, LOCK_MESSAGE, JOIN_URL } = require('../lib/ashura/license.js');
 const configMod = require('../lib/news/config.js');
 const store = require('../lib/news/store.js');
 const pipeline = require('../lib/news/pipeline.js');
@@ -32,7 +32,7 @@ const START_PORT = parseInt(process.env.PORT || '4593', 10);
 let licensePromise = null;
 // 判定は license.js が覚えて裏で確かめ直す（2026-11-11）。起動時の判定を持ち続けず、毎回そこに聞く
 function getLicense() {
-  licensePromise = resolveLicense().then((l) => Object.assign(l, { freeCredit: FREE_CREDIT })).catch(() => ({ mode: 'free', message: 'ライセンス判定に失敗したためフリー版で動作します。', freeCredit: FREE_CREDIT }));;
+  licensePromise = resolveLicense().catch(() => ({ mode: 'free', message: LOCK_MESSAGE }));
   return licensePromise;
 }
 
@@ -68,7 +68,7 @@ async function handleActivate(req, res) {
   }
 }
 function handleLicense(req, res) {
-  getLicense().then((lic) => sendJSON(res, { mode: lic.mode, message: lic.message, freeCredit: FREE_CREDIT, freeMaxSec: pipeline.FREE_MAX_SEC, freeMaxItems: pipeline.FREE_MAX_ITEMS }));
+  getLicense().then((lic) => sendJSON(res, { mode: lic.mode, message: lic.message, joinUrl: JOIN_URL }));
 }
 async function handleConfigGet(req, res) {
   const cfg = configMod.loadConfig();
@@ -167,7 +167,7 @@ function serveProjectFile(req, res, id, rel) {
   serveFile(req, res, fp, { 'Cache-Control': 'no-store' });
 }
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
   try {
     const url = (req.url || '/').split('?')[0];
     const m = req.method;
@@ -175,6 +175,9 @@ const server = http.createServer((req, res) => {
 
     if (seg[0] === 'api') {
       const a = seg[1];
+      // 会員でないときは、作る・変える操作を受けない。通すのは 見る・保存する（GET）、消す、フォルダを開く、会員認証 だけ
+      const openOp = m === 'GET' || m === 'DELETE' || a === 'activate' || a === 'open-data-dir' || seg[3] === 'open';
+      if (!openOp && (await getLicense()).mode !== 'full') return sendJSON(res, { error: LOCK_MESSAGE, needMember: true, locked: true }, 403);
       if (m === 'GET' && a === 'license') return handleLicense(req, res);
       if (m === 'POST' && a === 'activate') return handleActivate(req, res);
       if (m === 'GET' && a === 'config') return handleConfigGet(req, res);
@@ -227,6 +230,10 @@ function listen(port, triesLeft) {
 }
 
 // --- コマンドライン: run / login-youtube / schedule ---
+// 作る・変えるコマンドは会員だけ（設定を見る・自動制作の解除・YouTube ログイン・起動は通す）
+async function requireMember() {
+  if ((await getLicense()).mode !== 'full') { console.error('[newsmovie] ' + LOCK_MESSAGE); process.exit(1); }
+}
 async function cliRun(briefPath, edition) {
   const cfg = configMod.loadConfig();
   fs.mkdirSync(cfg.dataDir, { recursive: true });
@@ -237,6 +244,7 @@ async function cliRun(briefPath, edition) {
   }
   if (edition) over.edition = edition;
   const brief = configMod.briefFrom(cfg, over);
+  await requireMember();
   const lic = await getLicense();
   const { project, job } = pipeline.submit(cfg, lic, brief);
   console.log(`[newsmovie] 制作を開始します: ${project.id}（${brief.edition} / ${brief.itemCount} 本 / 約 ${brief.durationSec} 秒 / ${brief.aspect} / 投稿: ${brief.upload ? brief.privacy : 'しない'}）`);
@@ -256,6 +264,7 @@ async function cliResume(id, stage) {
   const cfg = configMod.loadConfig();
   const p = store.getProject(cfg.dataDir, id);
   if (!p) { console.error('[newsmovie] 案件が見つかりません: ' + id); process.exit(1); }
+  await requireMember();
   const lic = await getLicense();
   const job = pipeline.resume(cfg, lic, p, stage || 'render');
   console.log(`[newsmovie] ${job.label}`);
@@ -346,6 +355,6 @@ const editionArg = (process.argv.find((a) => a.startsWith('--edition=')) || '').
 if (cmd === 'run') cliRun(arg, editionArg).catch((e) => { console.error(e.message); process.exit(1); });
 else if (cmd === 'resume') cliResume(arg, arg2).catch((e) => { console.error(e.message); process.exit(1); });
 else if (cmd === 'login-youtube') cliLoginYoutube();
-else if (cmd === 'schedule') cliSchedule(arg, editionArg);
-else if (cmd === 'config') cliConfig(process.argv.slice(3));
+else if (cmd === 'schedule') (arg === 'off' ? Promise.resolve() : requireMember()).then(() => cliSchedule(arg, editionArg));
+else if (cmd === 'config') (process.argv.length > 3 ? requireMember() : Promise.resolve()).then(() => cliConfig(process.argv.slice(3)));
 else listen(START_PORT, 20);

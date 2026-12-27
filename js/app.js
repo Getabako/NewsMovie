@@ -14,10 +14,12 @@
     return api('/api/license').then(function (d) {
       license = d;
       var b = $('license-banner');
-      b.textContent = d.message || '';
+      // 会員でないときは、いつも上に「会員専用」の案内を出す（作ったものを見る・保存する・消すはできる）
+      b.textContent = isFree() ? '' : (d.message || '');
       b.classList.toggle('member', !isFree());
-      b.classList.toggle('hidden', !d.message);
+      b.classList.toggle('hidden', isFree() || !d.message);
       $('activate-panel').classList.toggle('hidden', !isFree());
+      if (d.joinUrl) $('activate-join').href = d.joinUrl;
     }).catch(function () {});
   }
   $('activate-btn').addEventListener('click', function () {
