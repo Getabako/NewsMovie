@@ -31,6 +31,23 @@ function loadPlaywright() {
 }
 
 async function launch(chromium, headless) {
+  // 2026-11-28: 開きっぱなしの専用 Chrome（つなぎ口 9334）が居れば、起動し直さずそこへつなぐ。
+  // 起動し直すたびに保存ログインが消えることがあったため。つなぎ口は環境変数 YT_CDP_PORT で変えられる。
+  try {
+    const port = Number(process.env.YT_CDP_PORT || 9334);
+    if ((await fetch(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(1500) })).ok) {
+      const browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`);
+      const context = browser.contexts()[0];
+      const mine = [];
+      return {
+        pages: () => mine.slice(),
+        newPage: async () => { const p = await context.newPage(); try { await p.setViewportSize({ width: 1400, height: 900 }); } catch {} mine.push(p); return p; },
+        cookies: (...a) => context.cookies(...a),
+        addCookies: async () => {},
+        close: async () => { for (const p of mine) { try { await p.close(); } catch {} } try { await browser.close(); } catch {} },
+      };
+    }
+  } catch { /* 居なければ従来どおり起動する */ }
   mkdirSync(PROFILE_DIR, { recursive: true });
   const opts = {
     headless,

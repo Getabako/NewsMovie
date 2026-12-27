@@ -52,6 +52,23 @@ function loadPlaywright() {
 }
 
 async function launch(chromium, headless) {
+  // 2026-11-28: 開きっぱなしの専用 Chrome（つなぎ口 9334）が居れば、起動し直さずそこへつなぐ。
+  // 起動し直すたびに保存ログインが消えることがあったため。つなぎ口は環境変数 YT_CDP_PORT で変えられる。
+  try {
+    const port = Number(process.env.YT_CDP_PORT || 9334);
+    if ((await fetch(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(1500) })).ok) {
+      const browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`);
+      const context = browser.contexts()[0];
+      const mine = [];
+      return {
+        pages: () => mine.slice(),
+        newPage: async () => { const p = await context.newPage(); try { await p.setViewportSize({ width: 1400, height: 900 }); } catch {} mine.push(p); return p; },
+        cookies: (...a) => context.cookies(...a),
+        addCookies: async () => {},
+        close: async () => { for (const p of mine) { try { await p.close(); } catch {} } try { await browser.close(); } catch {} },
+      };
+    }
+  } catch { /* 居なければ従来どおり起動する */ }
   mkdirSync(PROFILE_DIR, { recursive: true });
   const opts = {
     headless,
@@ -225,7 +242,8 @@ async function tryUpload(chromium, headless, { file, title, description, privacy
       return { retriable: false, error: '動画URLが取得できませんでした（アップロード自体は完了している可能性あり。YouTube Studio を確認）' };
     }
 
-    const idMatch = videoUrl.match(/youtu\.be\/([\w-]+)/) || videoUrl.match(/[?&]v=([\w-]+)/);
+    // 2026-10-22: Studio の動画リンクが youtube.com/shorts/<id> 形式でも ID を拾う（従来は youtu.be と v= のみで videoId が空になっていた）
+    const idMatch = videoUrl.match(/youtu\.be\/([\w-]+)/) || videoUrl.match(/[?&]v=([\w-]+)/) || videoUrl.match(/\/shorts\/([\w-]+)/) || videoUrl.match(/\/video\/([\w-]+)/);
     const videoId = idMatch ? idMatch[1] : undefined;
     await ctx.close();
     return { ok: true, url: videoId ? `https://www.youtube.com/watch?v=${videoId}` : videoUrl, videoId };
@@ -236,7 +254,16 @@ async function tryUpload(chromium, headless, { file, title, description, privacy
   }
 }
 
+// アップロードはアシュラ会員だけ。ログイン（--login）・動作確認（--dry）・ログイン情報の持ち出し・動画の削除は通す
+async function requireMember() {
+  const lic = createRequire(import.meta.url)('../lib/ashura/license.js');
+  let mode = 'free';
+  try { mode = (await lic.resolveLicense()).mode; } catch { /* 判定できないときは断る */ }
+  if (mode !== 'full') { result({ error: lic.LOCK_MESSAGE, needMember: true, locked: true }); process.exit(1); }
+}
+
 async function uploadFlow() {
+  if (!process.argv.includes('--dry')) await requireMember();
   const pw = loadPlaywright();
   if (!pw) {
     result({ error: 'playwright が見つかりません。このフォルダで npm install を実行してください' });
