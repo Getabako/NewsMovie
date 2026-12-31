@@ -3,31 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ニュース動画メーカー 〜世界の今を、日本で暮らす目で〜</title>
+<title>ニュース動画メーカー</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
   <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
-  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l5 3-5 3z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
   <symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></symbol>
+  <!-- 話題の札 -->
+  <symbol id="g-world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="g-economy" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 16l4-5 3 3 5-7"/><path d="M15 7h3v3"/></symbol>
+  <symbol id="g-society" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="g-tech" viewBox="0 0 24 24"><path d="M12 3c3 2 4.500 5 4.500 8.500L14 15h-4l-2.500-3.500C7.500 8 9 5 12 3z"/><circle cx="12" cy="9" r="1.500"/><path d="M10 15l-1 4 3-2 3 2-1-4"/></symbol>
+  <symbol id="g-environment" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><path d="M8 2v1.500M2 8h1.500M3.800 3.800l1 1M12.200 3.800l-1 1"/><path d="M8 19h9a4 4 0 0 0 0-8 5.500 5.500 0 0 0-10 2 3 3 0 0 0 1 6z"/></symbol>
+  <symbol id="g-health" viewBox="0 0 24 24"><path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/><path d="M12 9v5M9.500 11.500h5"/></symbol>
+  <symbol id="g-culture" viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v13"/></symbol>
+  <symbol id="g-sports" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8"/></symbol>
 </svg>
 
 <header class="site-header">
-  <h1>ニュース動画メーカー</h1>
-  <p class="subtitle">世界の今を、日本で暮らす目で。世界各地の報道を多言語で集めてフラットにまとめ、動画にして YouTube へ</p>
+  <svg class="ic hd"><use href="#i-globe"/></svg>
+  <div>
+    <h1>ニュース動画メーカー</h1>
+    <p class="subtitle">世界の報道を集めて、動画に</p>
+  </div>
 </header>
 
 <nav class="tabs">
-  <button type="button" class="tab active" data-view="make"><svg class="ic"><use href="#i-globe"/></svg>番組を作る</button>
-  <button type="button" class="tab" data-view="list"><svg class="ic"><use href="#i-list"/></svg>番組の記録</button>
+  <button type="button" class="tab active" data-view="make"><svg class="ic"><use href="#i-film"/></svg>作る</button>
+  <button type="button" class="tab" data-view="list"><svg class="ic"><use href="#i-list"/></svg>できたもの</button>
   <button type="button" class="tab" data-view="settings"><svg class="ic"><use href="#i-gear"/></svg>設定</button>
 </nav>
 
@@ -35,128 +57,173 @@
   <div id="license-banner" class="license-banner hidden"></div>
   <div id="activate-panel" class="activate-panel hidden">
     <p class="activate-lead">会員専用です。作ったものは、そのまま残っています</p>
-    <div class="activate-row"><input id="activate-email" type="email" placeholder="登録メールアドレス"><button type="button" id="activate-btn">認証</button></div>
+    <div class="activate-row"><input id="activate-email" type="email" placeholder="登録メールアドレス"><button type="button" class="btn" id="activate-btn">認証</button></div>
     <p id="activate-msg" class="activate-msg hidden"></p>
-    <a id="activate-join" class="activate-join" href="https://service.if-juku.net/Ashura" target="_blank" rel="noopener">会員に戻る</a>
+    <a id="activate-join" class="btn ghost" href="https://service.if-juku.net/Ashura" target="_blank" rel="noopener">会員に戻る</a>
   </div>
   <div id="env-warning" class="warning-box hidden"></div>
 
-  <!-- 番組を作る -->
+  <!-- 作る -->
   <section id="view-make">
-    <div class="card">
-      <h2>今日の世界ニュース番組を作る</h2>
-      <p class="note">ボタンを押すと、codex が世界各地の報道を多言語で検索して今日いちばん新しいニュースを集め、日本で暮らす視点を添えた台本と背景イラストを作り、Short Movie で音声合成と動画化まで行います。投稿をオンにすると完成後に YouTube へ投稿します。</p>
-      <div class="form-grid">
-        <div class="field"><label>回の種類</label><select id="f-edition"><option value="world" selected>朝: 世界のニュース</option><option value="japan">夜: 日本のニュース</option></select></div>
-        <div class="field"><label>番組タイトル（任意。空なら自動）</label><input id="f-title" type="text" placeholder="空で OK"></div>
-        <fieldset class="field wide"><legend>取り上げるジャンル（ニュース番組のように幅広く）</legend><div class="area-grid" id="genre-grid"></div></fieldset>
-        <div class="field"><label>取り上げる本数</label><select id="f-items"><option value="4">4 本</option><option value="5" selected>5 本（縦ショート向け）</option><option value="7">7 本（横ロング向け）</option><option value="9">9 本</option><option value="12">12 本</option></select></div>
-        <div class="field"><label>目標の長さ</label><select id="f-duration"><option value="60">約 1 分</option><option value="120">約 2 分</option><option value="165" selected>約 2 分 45 秒（ショートの上限いっぱい）</option><option value="240">約 4 分（横ロング向け）</option><option value="360">約 6 分（横ロング向け）</option></select></div>
-        <div class="field"><label>画面の向き</label><select id="f-aspect"><option value="9:16" selected>縦ショート（3 分以内に自動で収める）</option><option value="16:9">横ロング 16:9（通常動画）</option></select></div>
-        <div class="field"><label>ナレーター（VOICEPEAK）</label><select id="f-narrator"><option>Japanese Female 1</option><option>Japanese Female 2</option><option>Japanese Female 3</option><option>Japanese Male 1</option><option>Japanese Male 2</option><option>Japanese Male 3</option></select></div>
-        <div class="field"><label>解説キャスター（キャラクター）</label><select id="f-character"><option value="true" selected>出す</option><option value="false">出さない</option></select></div>
-        <div class="field"><label>コメンテーター（ニュースごとに一言）</label><select id="f-commentator"><option value="true" selected>出す</option><option value="false">出さない</option></select></div>
-        <div class="field wide"><label>追加の着眼点（任意）</label><input id="f-focus" type="text" placeholder="例）地方で小さな事業をしている人の目線を強めに / 子育て世帯への影響を必ず触れる"></div>
-        <div class="field"><label>YouTube へ投稿</label><select id="f-upload"><option value="false" selected>投稿しない（動画を作るだけ）</option><option value="true">完成したら投稿する</option></select></div>
-        <div class="field"><label>公開範囲</label><select id="f-privacy"><option value="PUBLIC" selected>公開</option><option value="UNLISTED">限定公開</option><option value="PRIVATE">非公開</option></select></div>
-      </div>
-      <button type="button" class="primary" id="btn-submit">番組を作る</button>
-      <p class="note center" id="submit-note">調査 5〜15 分、台本と背景 10〜20 分、音声合成と動画化 5〜15 分。あわせて 30〜50 分ほどかかります。画面を閉じても続きます。</p>
-    </div>
+    <ol class="stages" id="stages" aria-label="進み具合">
+      <li data-s="1" class="now"><span class="num">1</span>えらぶ</li>
+      <li data-s="2"><span class="num">2</span>集める</li>
+      <li data-s="3"><span class="num">3</span>動画</li>
+    </ol>
 
-    <div class="card" id="jobs-card">
-      <h2>処理状況</h2>
+    <div class="card hidden" id="jobs-card">
+      <h2><svg class="ic"><use href="#i-refresh"/></svg>進み具合</h2>
       <div id="jobs"></div>
     </div>
 
-    <div class="card">
-      <h2>編集方針</h2>
-      <ul>
-        <li>日本の報道に寄せない。各地域の現地メディア・国際通信社・公的機関を英語以外の言語も含めて検索し、世界中の出来事を同じ重さで並べる</li>
-        <li>実行した時点でいちばん新しいニュース（原則 24 時間以内）だけを扱い、報道日時と出典 URL を必ず付ける</li>
-        <li>対立のある出来事は、関係する側の主張を併記する。特定の立場の見方を事実のように書かない</li>
-        <li>その上で、各ニュースに「日本で暮らす人への影響と動き方」を添え、番組の締めに「日本で過ごす上での構え」をまとめる</li>
-      </ul>
-      <h3>まず当たる情報源</h3>
-      <ul id="source-list"></ul>
+    <div class="card" id="pick-card">
+      <h2><svg class="ic"><use href="#i-search"/></svg>話題をえらぶ</h2>
+      <div class="seg two" id="seg-edition" role="group" aria-label="どこのニュース">
+        <button type="button" class="pick on" data-v="world"><svg class="ic"><use href="#i-globe"/></svg>世界</button>
+        <button type="button" class="pick" data-v="japan"><svg class="ic"><use href="#i-flag"/></svg>日本</button>
+      </div>
+      <div class="tiles" id="genre-grid" role="group" aria-label="ジャンル"></div>
+      <label class="lbl" for="f-topic">話題をしぼる（空でも OK）</label>
+      <input id="f-topic" type="text" maxlength="60" placeholder="例）宇宙の話題">
+
+      <p class="lbl">長さ</p>
+      <div class="seg five" id="seg-duration" role="group" aria-label="長さ">
+        <button type="button" class="pick" data-v="60">約1分</button>
+        <button type="button" class="pick" data-v="120">約2分</button>
+        <button type="button" class="pick" data-v="165">約3分</button>
+        <button type="button" class="pick" data-v="240">約4分</button>
+        <button type="button" class="pick" data-v="360">約6分</button>
+      </div>
+      <p class="hint hidden" id="long-hint">4 分より長い動画は、横長になります</p>
+
+      <details class="more">
+        <summary>くわしい設定</summary>
+        <div class="form-grid">
+          <div class="field"><label for="f-aspect">向き</label><select id="f-aspect"><option value="9:16" selected>縦（スマホ向け）</option><option value="16:9">横（パソコン向け）</option></select></div>
+          <div class="field"><label for="f-items">ニュースの数</label><select id="f-items"><option value="" selected>おまかせ</option><option value="3">3 本</option><option value="4">4 本</option><option value="5">5 本</option><option value="7">7 本</option><option value="9">9 本</option><option value="12">12 本</option></select></div>
+          <div class="field"><label for="f-narrator">読む声</label><select id="f-narrator"><option value="Japanese Female 1">女性 1</option><option value="Japanese Female 2">女性 2</option><option value="Japanese Female 3">女性 3</option><option value="Japanese Male 1">男性 1</option><option value="Japanese Male 2">男性 2</option><option value="Japanese Male 3">男性 3</option></select></div>
+          <div class="field"><label for="f-character">キャスターの絵</label><select id="f-character"><option value="true" selected>出す</option><option value="false">出さない</option></select></div>
+          <div class="field"><label for="f-commentator">ひとこと解説</label><select id="f-commentator"><option value="true" selected>入れる</option><option value="false">入れない</option></select></div>
+          <div class="field wide"><label for="f-focus">だれの目線で（空でも OK）</label><input id="f-focus" type="text" placeholder="例）子育て中の人の目線で"></div>
+          <div class="field"><label for="f-upload">YouTube</label><select id="f-upload"><option value="false" selected>投稿しない</option><option value="true">できたら投稿する</option></select></div>
+          <div class="field"><label for="f-privacy">公開のしかた</label><select id="f-privacy"><option value="PUBLIC" selected>公開</option><option value="UNLISTED">限定公開</option><option value="PRIVATE">非公開</option></select></div>
+        </div>
+      </details>
+
+      <p class="form-error hidden" id="form-error" role="alert"></p>
+      <button type="button" class="btn big" id="btn-submit"><svg class="ic"><use href="#i-film"/></svg>動画を作る</button>
+      <p class="hint center" id="submit-note">30〜50 分ほど。画面を閉じても進みます</p>
+      <p class="notice"><svg class="ic"><use href="#i-info"/></svg><span><span class="nb">AI がまとめた内容です。</span><span class="nb">出典を確かめてから使ってください。</span></span></p>
     </div>
+
+    <details class="card fold">
+      <summary>まとめ方の決まり</summary>
+      <ul class="rules">
+        <li>ひとつの国の見方に寄せず、いろいろな国の報道を同じ重さで並べます</li>
+        <li>記事の文は写さず、要点を短くまとめ、出典を付けます</li>
+        <li>起きたこと（事実）と、日本で暮らす視点（見方）を分けて書きます</li>
+        <li>あおる言い方や、人や国をおとしめる言い方はしません</li>
+      </ul>
+      <p class="lbl">まず当たる情報源</p>
+      <ul id="source-list" class="sources"></ul>
+    </details>
   </section>
 
-  <!-- 番組の記録 -->
+  <!-- できたもの -->
   <section id="view-list" class="hidden">
     <div class="card">
-      <h2>番組の記録</h2>
-      <div class="toolbar"><input id="list-search" type="text" placeholder="タイトルで絞り込み"><button type="button" class="secondary" id="btn-open-data-list"><svg class="ic"><use href="#i-folder"/></svg>保存フォルダを開く</button></div>
+      <h2><svg class="ic"><use href="#i-list"/></svg>できたもの</h2>
       <div id="project-list" class="project-list"></div>
+      <div class="actions"><button type="button" class="btn ghost small" id="btn-open-data-list"><svg class="ic"><use href="#i-folder"/></svg>フォルダを開く</button></div>
     </div>
   </section>
 
-  <!-- 詳細 -->
+  <!-- 1 本ぶん -->
   <section id="view-detail" class="hidden">
-    <button type="button" class="secondary" id="btn-back"><svg class="ic"><use href="#i-back"/></svg>記録一覧へ戻る</button>
+    <button type="button" class="btn ghost small" id="btn-back"><svg class="ic"><use href="#i-back"/></svg>もどる</button>
     <div id="detail"></div>
   </section>
 
   <!-- 設定 -->
   <section id="view-settings" class="hidden">
     <div class="card">
-      <h2>環境チェック</h2>
+      <h2><svg class="ic"><use href="#i-check"/></svg>準備のチェック</h2>
       <div id="env-check"></div>
-      <div class="actions">
-        <button type="button" class="secondary" id="btn-yt-login"><svg class="ic"><use href="#i-upload"/></svg>YouTube にログイン（初回のみ）</button>
-        <button type="button" class="secondary" id="btn-env-refresh"><svg class="ic"><use href="#i-refresh"/></svg>再チェック</button>
-      </div>
-      <p id="yt-login-msg" class="note"></p>
+      <div class="actions"><button type="button" class="btn ghost small" id="btn-env-refresh"><svg class="ic"><use href="#i-refresh"/></svg>もう一度 調べる</button></div>
     </div>
     <div class="card">
-      <h2>既定の設定</h2>
-      <p class="note">「番組を作る」画面の初期値と、コマンドライン（<code>node bin/cli.js run</code>）・毎日の自動制作で使う値です。</p>
+      <h2><svg class="ic"><use href="#i-gear"/></svg>いつもの設定</h2>
       <div class="form-grid">
-        <div class="field wide"><label>番組名（タイトルコールと YouTube タイトルに使う）</label><input id="s-program" type="text" placeholder="フラットな視点で世界を眺めるニュース"></div>
-        <div class="field wide"><label>データ保存先</label><input id="s-datadir" type="text"></div>
-        <div class="field wide"><label>Short Movie のフォルダ（空なら自動探索）</label><input id="s-smdir" type="text" placeholder="例）/Users/あなた/Desktop/ShortMovie"></div>
-        <div class="field"><label>Short Movie のポート</label><input id="s-smport" type="text" placeholder="4560"></div>
-        <div class="field"><label>codex モデル（空なら一番新しいもの）</label><input id="s-model" type="text" placeholder="自動"></div>
-        <div class="field"><label>既定の本数</label><input id="s-items" type="text" placeholder="7"></div>
-        <div class="field"><label>既定の長さ（秒）</label><input id="s-duration" type="text" placeholder="150"></div>
-        <div class="field"><label>既定の向き</label><select id="s-aspect"><option value="9:16">縦ショート（3 分以内）</option><option value="16:9">横ロング 16:9</option></select></div>
-        <div class="field"><label>既定のナレーター</label><select id="s-narrator"><option>Japanese Female 1</option><option>Japanese Female 2</option><option>Japanese Female 3</option><option>Japanese Male 1</option><option>Japanese Male 2</option><option>Japanese Male 3</option></select></div>
-        <div class="field"><label>読み上げ速度（0.5〜2.0）</label><input id="s-speed" type="text" placeholder="1.5"></div>
-        <div class="field"><label>解説キャスターを出す</label><select id="s-character"><option value="true">出す</option><option value="false">出さない</option></select></div>
-        <div class="field"><label>コメンテーターを出す</label><select id="s-commentator"><option value="true">出す</option><option value="false">出さない</option></select></div>
-        <div class="field"><label>コメンテーターの声（VOICEPEAK）</label><select id="s-comvoice"><option>Japanese Male 1</option><option>Japanese Male 2</option><option>Japanese Male 3</option><option>Japanese Female 1</option><option>Japanese Female 2</option><option>Japanese Female 3</option><option>Japanese Female Child</option></select></div>
-        <div class="field wide"><label>キャラクター画像のフォルダ（空なら同梱。「caster_表情.png」「commentator_表情.png」の透過 PNG。別名なら 1 人目がキャスター、2 人目がコメンテーター）</label><input id="s-chardir" type="text" placeholder="例）/Users/あなた/Desktop/ShortMovie/public/characters"></div>
-        <div class="field"><label>自動制作で投稿する</label><select id="s-upload"><option value="false">投稿しない</option><option value="true">投稿する</option></select></div>
-        <div class="field"><label>既定の公開範囲</label><select id="s-privacy"><option value="PUBLIC">公開</option><option value="UNLISTED">限定公開</option><option value="PRIVATE">非公開</option></select></div>
-        <div class="field"><label>タイトルの先頭に付ける語</label><input id="s-titleprefix" type="text" placeholder="【世界ニュース】"></div>
-        <div class="field wide"><label>追加の着眼点（既定）</label><input id="s-focus" type="text"></div>
-        <div class="field wide"><label>番組の最後の案内（ナレーション。空なら案内シーンを出さない）</label><textarea id="s-promo" rows="3"></textarea></div>
-        <div class="field"><label>案内シーンの見出し（\n で改行）</label><input id="s-promohook" type="text"></div>
-        <div class="field"><label>案内シーンの吹き出し</label><input id="s-promospeech" type="text"></div>
-        <div class="field wide"><label>案内シーンの字幕</label><input id="s-promosub" type="text"></div>
-        <div class="field"><label>アシュラの URL</label><input id="s-ashura" type="text"></div>
-        <div class="field"><label>公式サイトの URL</label><input id="s-site" type="text"></div>
-        <div class="field"><label>本の販売ページ URL</label><input id="s-book" type="text"></div>
-        <div class="field"><label>本の紹介ページ URL</label><input id="s-booklp" type="text"></div>
-        <div class="field"><label>本のタイトル</label><input id="s-booktitle" type="text"></div>
-        <div class="field wide"><label>説明欄の末尾に足す文（任意）</label><textarea id="s-channeltag" rows="2"></textarea></div>
+        <div class="field wide"><label for="s-program">番組の名前（9 文字までがきれい）</label><input id="s-program" type="text" placeholder="世界のいまニュース"></div>
+        <div class="field"><label for="s-narrator">読む声</label><select id="s-narrator"><option value="Japanese Female 1">女性 1</option><option value="Japanese Female 2">女性 2</option><option value="Japanese Female 3">女性 3</option><option value="Japanese Male 1">男性 1</option><option value="Japanese Male 2">男性 2</option><option value="Japanese Male 3">男性 3</option></select></div>
+        <div class="field"><label for="s-speed">読む速さ（0.5〜2.0）</label><input id="s-speed" type="text" inputmode="decimal" placeholder="1.5"></div>
+        <div class="field"><label for="s-character">キャスターの絵</label><select id="s-character"><option value="true">出す</option><option value="false">出さない</option></select></div>
+        <div class="field"><label for="s-commentator">ひとこと解説</label><select id="s-commentator"><option value="true">入れる</option><option value="false">入れない</option></select></div>
+        <div class="field"><label for="s-comvoice">ひとこと解説の声</label><select id="s-comvoice"><option value="Japanese Male 1">男性 1</option><option value="Japanese Male 2">男性 2</option><option value="Japanese Male 3">男性 3</option><option value="Japanese Female 1">女性 1</option><option value="Japanese Female 2">女性 2</option><option value="Japanese Female 3">女性 3</option><option value="Japanese Female Child">女の子</option></select></div>
+        <div class="field"><label for="s-stamp">動画に出典を入れる</label><select id="s-stamp"><option value="true">入れる</option><option value="false">入れない</option></select></div>
+        <div class="field wide"><label for="s-focus">だれの目線で（空でも OK）</label><input id="s-focus" type="text"></div>
       </div>
-      <div class="actions">
-        <button type="button" class="secondary" id="btn-save-settings">保存する</button>
-        <button type="button" class="secondary" id="btn-open-data"><svg class="ic"><use href="#i-folder"/></svg>保存フォルダを開く</button>
-      </div>
-      <p id="settings-msg" class="note"></p>
-      <p class="note">設定ファイル: <code id="config-path"></code></p>
-    </div>
-    <div class="card">
-      <h2>毎日自動で作る</h2>
-      <p>ターミナルで次を実行すると、毎日その時刻に番組を作ります（macOS）。投稿する／しないは上の設定に従います。</p>
-      <pre class="cmd">node bin/cli.js schedule 05:10 world   # 朝: 世界のニュース（約 50 分後に投稿）
-node bin/cli.js schedule 19:10 japan   # 夜: 日本のニュース
-node bin/cli.js schedule off           # 解除</pre>
+
+      <details class="more">
+        <summary>動画の最後の案内</summary>
+        <p class="hint">空のままなら、案内の場面は入りません</p>
+        <div class="form-grid">
+          <div class="field wide"><label for="s-promo">読み上げる文（140 文字まで）</label><textarea id="s-promo" rows="3" maxlength="140"></textarea></div>
+          <div class="field"><label for="s-promohook">見出し（\n で改行）</label><input id="s-promohook" type="text"></div>
+          <div class="field"><label for="s-promospeech">吹き出し</label><input id="s-promospeech" type="text"></div>
+          <div class="field wide"><label for="s-promosub">字幕</label><input id="s-promosub" type="text"></div>
+        </div>
+      </details>
+
+      <details class="more">
+        <summary>YouTube に投稿するとき</summary>
+        <div class="actions"><button type="button" class="btn ghost small" id="btn-yt-login"><svg class="ic"><use href="#i-upload"/></svg>YouTube にログイン</button></div>
+        <p id="yt-login-msg" class="hint"></p>
+        <div class="form-grid">
+          <div class="field"><label for="s-upload">自動で作ったとき</label><select id="s-upload"><option value="false">投稿しない</option><option value="true">投稿する</option></select></div>
+          <div class="field"><label for="s-privacy">公開のしかた</label><select id="s-privacy"><option value="PUBLIC">公開</option><option value="UNLISTED">限定公開</option><option value="PRIVATE">非公開</option></select></div>
+          <div class="field wide"><label for="s-titleprefix">題の先頭に付ける言葉</label><input id="s-titleprefix" type="text"></div>
+          <div class="field"><label for="s-site">自分のサイト</label><input id="s-site" type="text" placeholder="https://"></div>
+          <div class="field"><label for="s-ashura">紹介したいページ</label><input id="s-ashura" type="text" placeholder="https://"></div>
+          <div class="field"><label for="s-booktitle">本の題</label><input id="s-booktitle" type="text"></div>
+          <div class="field"><label for="s-book">本の販売ページ</label><input id="s-book" type="text" placeholder="https://"></div>
+          <div class="field wide"><label for="s-booklp">本の紹介ページ</label><input id="s-booklp" type="text" placeholder="https://"></div>
+          <div class="field wide"><label for="s-channeltag">説明の最後に足す文</label><textarea id="s-channeltag" rows="2"></textarea></div>
+        </div>
+      </details>
+
+      <details class="more">
+        <summary>保存先・自動で作るとき</summary>
+        <div class="form-grid">
+          <div class="field wide"><label for="s-datadir">保存先のフォルダ</label><input id="s-datadir" type="text"></div>
+          <div class="field"><label for="s-duration">長さ（秒）</label><input id="s-duration" type="text" inputmode="numeric" placeholder="165"></div>
+          <div class="field"><label for="s-items">ニュースの数</label><input id="s-items" type="text" inputmode="numeric" placeholder="5"></div>
+          <div class="field"><label for="s-aspect">向き</label><select id="s-aspect"><option value="9:16">縦</option><option value="16:9">横</option></select></div>
+          <div class="field"><label for="s-model">AI のモデル（空でおまかせ）</label><input id="s-model" type="text" placeholder="おまかせ"></div>
+          <div class="field wide"><label for="s-chardir">キャスターの絵のフォルダ（空で付属の絵）</label><input id="s-chardir" type="text"></div>
+          <div class="field wide"><label for="s-smdir">ショートムービーのフォルダ（空で自動）</label><input id="s-smdir" type="text"></div>
+          <div class="field"><label for="s-smport">ショートムービーの番号</label><input id="s-smport" type="text" inputmode="numeric" placeholder="4561"></div>
+        </div>
+        <p class="hint">毎日決まった時刻に作りたいときは、Codex に「毎朝 7 時半にニュース動画を作って」とたのみます。</p>
+      </details>
+
+      <button type="button" class="btn" id="btn-save-settings"><svg class="ic"><use href="#i-check"/></svg>保存する</button>
+      <p id="settings-msg" class="hint center" role="status"></p>
     </div>
   </section>
 </main>
+
+<!-- 確かめの窓（alert / confirm の代わり） -->
+<div id="dlg" class="dlg hidden" role="dialog" aria-modal="true">
+  <div class="dlg-box">
+    <p id="dlg-msg"></p>
+    <div class="dlg-btns">
+      <button type="button" class="btn ghost" id="dlg-no">やめる</button>
+      <button type="button" class="btn" id="dlg-yes">はい</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
 
 <script src="js/app.js"></script>
 </body>

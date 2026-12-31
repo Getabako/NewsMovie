@@ -70,17 +70,23 @@ async function handleActivate(req, res) {
 function handleLicense(req, res) {
   getLicense().then((lic) => sendJSON(res, { mode: lic.mode, message: lic.message, joinUrl: JOIN_URL }));
 }
+// 画面に渡すときは、フォルダの場所からユーザー名を消す（~ に置きかえる。保存するときは ~ をホームに戻す）
+const HOME = os.homedir();
+function tilde(p) { return typeof p === 'string' && p.startsWith(HOME) ? '~' + p.slice(HOME.length) : p; }
+function shown(cfg) { return Object.assign({}, cfg, { dataDir: tilde(cfg.dataDir), shortMovieDir: tilde(cfg.shortMovieDir), charactersDir: tilde(cfg.charactersDir) }); }
+function shownEnv(env) { return Object.assign({}, env, { shortMovieDir: !!env.shortMovieDir }); }
+
 async function handleConfigGet(req, res) {
   const cfg = configMod.loadConfig();
   const env = await pipeline.environment(cfg);
-  sendJSON(res, { config: cfg, env, configPath: configMod.CONFIG_PATH, platform: process.platform, genres: configMod.GENRES, sources: prompts.SOURCES, stages: pipeline.STAGES, stageLabels: pipeline.STAGE_LABEL });
+  sendJSON(res, { config: shown(cfg), env: shownEnv(env), platform: process.platform, genres: configMod.GENRES, sources: prompts.SOURCES, stages: pipeline.STAGES, stageLabels: pipeline.STAGE_LABEL });
 }
 async function handleConfigPost(req, res) {
   const body = parseJSONSafe(await readBody(req, 1e5), {}) || {};
   const cfg = configMod.saveConfig(body);
   try { fs.mkdirSync(cfg.dataDir, { recursive: true }); } catch {}
   const env = await pipeline.environment(cfg);
-  sendJSON(res, { ok: true, config: cfg, env });
+  sendJSON(res, { ok: true, config: shown(cfg), env: shownEnv(env) });
 }
 async function handleCreate(req, res) {
   const cfg = configMod.loadConfig();
@@ -94,7 +100,7 @@ async function handleCreate(req, res) {
 }
 function handleProjects(req, res) {
   const cfg = configMod.loadConfig();
-  sendJSON(res, { projects: store.listProjects(cfg.dataDir), dataDir: cfg.dataDir });
+  sendJSON(res, { projects: store.listProjects(cfg.dataDir) });
 }
 function loadProject(res, id) {
   const cfg = configMod.loadConfig();
@@ -104,7 +110,9 @@ function loadProject(res, id) {
 }
 function handleProjectGet(req, res, id) {
   const r = loadProject(res, id); if (!r) return;
-  sendJSON(res, r.p);
+  const p = Object.assign({}, r.p);
+  delete p.dir; // フォルダの場所は画面に渡さない
+  sendJSON(res, p);
 }
 async function handleResume(req, res, id) {
   const r = loadProject(res, id); if (!r) return;
@@ -129,7 +137,7 @@ function handleDelete(req, res, id) {
 function handleYoutubeLogin(req, res) {
   const child = spawn(process.execPath, [path.join(ROOT, 'scripts', 'youtube-upload.mjs'), '--login'], { cwd: ROOT, stdio: 'ignore', detached: true });
   child.unref();
-  sendJSON(res, { ok: true, message: 'Chrome を開きました。Google アカウントにログインして YouTube Studio が表示されたら、そのウィンドウを完全終了（Mac: Cmd+Q）してください。' });
+  sendJSON(res, { ok: true, message: 'Chrome を開きました。Google にログインして YouTube の管理画面が出たら、その Chrome を終了してください（Mac は Command と Q）。' });
 }
 
 // 生成物の配信 /files/<id>/<相対パス>（mp4 は Range 対応）
